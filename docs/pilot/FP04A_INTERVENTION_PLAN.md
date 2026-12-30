@@ -1,0 +1,7 @@
+# FP-04A — Internal technical intervention review planning
+
+Composes FP-02A validated CSV preview and FP-03A collective candidate analysis, without duplicating either engine. The service recomputes signals from rows and mappings; it does not accept browser-supplied risk scores. Input must be authorized by the caller. All evidence remains unverified. No database, HTTP route, federation disclosure, real notification or execution of interventions is included.
+
+Every mapped detection, including a single report or mixed results, gets PROMPT_REVIEW, not a severity or safety classification. No detection gets EVIDENCE_COMPLETION, not clearance. Unmapped rows generate mapping/evidence completion tasks. These are generic review tasks, not instructions to take particular laboratory samples, use specific limits, stop distribution, or release a product. Unmapped positive reports require upstream authorized review; excluded counts cannot convey actual exposure or hazard.
+
+The result includes internal canonical identifiers and evidence counts; it is not anonymized. Do not expose it to other factories or federation users without a separately tested disclosure policy. The provisional UI contract is PilotInterventionPlan; every recommendation is PROPOSED_FOR_HUMAN_REVIEW and safetyConclusion is NOT_ASSESSED. No effect measurement, approvals, intervention tracking, or efficacy claims are implemented yet. Next: authorized integration, persistent review workflow and synthetic end-to-end demonstration.

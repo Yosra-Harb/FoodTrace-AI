@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "lib": ["ES2022", "DOM"],
+    "noEmit": true
+  },
+  "include": [
+    "server/**/*.ts",
+    "src/domain/batchIntegrity.ts",
+    "src/domain/validation.ts",
+    "src/types/**/*.ts",
+    "src/utils/**/*.ts",
+    "vitest.server.config.ts"
+  ],
+  "exclude": ["dist", "node_modules"]
+}

@@ -1,0 +1,11 @@
+# FP06A — Offline federation risk & trace dashboard
+
+Purpose: present the already verified FP05C synthetic export in a read-only, bilingual Arabic/English dashboard. Open `pilot/federation-dashboard/index.html` directly from the local filesystem. No server, backend, Internet, dependency installation, credentials, or data import required to display the demo. This is an isolated static page, not an operational feature or a production application route. Do not deploy its files publicly or substitute operational information.
+
+The snapshot is the exact JSON values from `FP05C_R1_20261216_105413_081.zip / FEDERATION_DEMO.json`. The source and raw artifact hash are displayed. The installer regenerates the synthetic export with the existing FP05C engine and compares the full structured object to the bundled snapshot. It blocks on differences; it never silently substitutes data. The browser model validates scope, limitations, basic counts, identifiers and references; it is a presentation consistency gate, not a trust boundary or risk engine.
+
+The interface displays review priorities, collective candidate and mixed-result signals, evidence counts, interventions for human review, trace states and candidate batch links, imports, and operational limitations. All values are drawn from the preserved snapshot. Unresolved evidence mappings and missing trace mappings are distinct. Detected results are not a finding of contamination; recorded links, partial links and missing links do not establish actual exposure or completeness. Distribution counts represent records, not quantities. A distinct candidate pair does not establish independence.
+
+The model tests run on the existing Node runtime without added dependencies. The installer checks all previously accepted source hashes and candidate hashes, verifies both existing frontend and backend unit suites, typechecks and builds the original application, and checks a fresh engine export. No PostgreSQL integration test is invoked. No database write, Git commit, or API/RBAC change. Local browser rendering check is separate from Windows verification.
+
+FP06B is not included: approved, authenticated integration with a trusted snapshot endpoint is a later stage. No sharing permission is implemented in FP06A. Real factory data must not be loaded into this page.

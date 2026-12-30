@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FoodTrace AI | PostgreSQL Pilot</title>
+<link rel="stylesheet" href="/dashboard.css">
+<link rel="stylesheet" href="/connected.css">
+<script defer src="/postgres-model.js"></script>
+<script defer src="/postgres-dashboard.js"></script>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="brand-mark" aria-hidden="true">FT</span><div><strong>FoodTrace AI</strong><span id="subtitle">اتحاد الصناعات الغذائية</span></div></div><button id="language" type="button">English</button></header>
+<main class="page">
+  <section class="hero"><div><h1 id="heading">لوحة مؤشرات المخاطر والتتبع</h1><p id="description">حساب مباشر من سجلات PostgreSQL التجريبية</p></div><span class="badge info">FP10A-G2</span></section>
+  <div class="banner" id="warning">بيانات اصطناعية فقط — ليست بيانات تشغيلية أو دليلًا على التلوث أو السلامة.</div>
+  <section class="connection"><div><strong id="source">PostgreSQL — قاعدة اختبار مخصصة</strong><div id="status" role="status" aria-live="polite">جاري التهيئة...</div></div><button id="refresh" type="button" disabled>إعادة الحساب</button></section>
+  <div id="results"></div>
+  <noscript>يلزم تشغيل JavaScript. / JavaScript is required.</noscript>
+</main>
+</body></html>

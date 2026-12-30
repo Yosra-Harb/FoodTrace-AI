@@ -1,0 +1,3 @@
+# Local backend setup (release-safe notes)
+
+The full application uses PostgreSQL. Review `server/config/env.ts` and the original application README for the exact configuration contract; set local values outside Git through environment variables. Do not commit real connection strings, credentials, database dumps or operational data. Use a disposable development database for migrations and integration tests. The standalone FP11D scenario server described in README_UNION.md does not require a live production database. Earlier machine-specific setup notes are retained only in the original local project.

@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import './snapshot.js';
+import './model.js';
+const path=process.argv[2];
+assert.ok(path,'Usage: node verify-snapshot.mjs <fresh engine export.json>');
+const actual=JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''));
+globalThis.FoodTraceDemoModel.validate(actual);
+assert.deepStrictEqual(actual,globalThis.FoodTraceSnapshot);
+console.log('PASS: fresh synthetic engine export matches dashboard snapshot field-for-field.');

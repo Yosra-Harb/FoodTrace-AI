@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FoodTrace AI | PostgreSQL Pilot</title>
+<link rel="stylesheet" href="/dashboard.css">
+<link rel="stylesheet" href="/connected.css">
+<link rel="stylesheet" href="/interactive.css">
+<script defer src="/postgres-model.js"></script>
+<script defer src="/interactive-dashboard.js"></script>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="brand-mark" aria-hidden="true">FT</span><div><strong>FoodTrace AI</strong><span id="subtitle">اتحاد الصناعات الغذائية</span></div></div><button id="language" type="button">English</button></header>
+<main class="page">
+  <section class="hero"><div><h1 id="heading">لوحة مؤشرات المخاطر والتتبع</h1><p id="description">حساب مباشر من سجلات PostgreSQL التجريبية</p></div><span class="badge info">FP10A-G3</span></section>
+  <div class="banner" id="warning">بيانات اصطناعية فقط — ليست بيانات تشغيلية أو دليلًا على التلوث أو السلامة.</div>
+  <section class="connection"><div><strong id="source">PostgreSQL — قاعدة اختبار مخصصة</strong><div id="status" role="status" aria-live="polite">جاري التهيئة...</div></div><button id="refresh" type="button" disabled>إعادة الحساب</button></section>
+  <section class="panel entry">
+    <h2 id="entry-heading">إدخال دليل فحص تجريبي</h2>
+    <p id="entry-help">استخدمي رموزًا خيالية فقط. المادة والدفعة والفحص مرتبطة مسبقًا بسجلات المصنعين التجريبيين.</p>
+    <form id="entry-form" autocomplete="off">
+      <div class="entry-grid">
+        <label><span id="factory-label">المصنع</span><select id="factory"><option>DEMO-A</option><option>DEMO-B</option></select></label>
+        <label><span id="lab-label">رمز المختبر</span><input id="lab" required maxlength="20" pattern="[A-Z0-9-]{1,20}" placeholder="LAB1"></label>
+        <label><span id="sample-label">رمز العينة</span><input id="sample" required maxlength="20" pattern="[A-Z0-9-]{1,20}" placeholder="S1"></label>
+        <label><span id="report-label">رمز التقرير</span><input id="report" required maxlength="20" pattern="[A-Z0-9-]{1,20}" placeholder="R1"></label>
+        <label><span id="sample-date-label">تاريخ العينة (UTC)</span><input id="sample-date" type="date" required value="2026-12-01"></label>
+        <label><span id="report-date-label">تاريخ التقرير (UTC)</span><input id="report-date" type="date" required value="2026-12-02"></label>
+        <label><span id="outcome-label">نتيجة الفحص</span><select id="outcome"><option value="DETECTED" id="detected-option">كشف</option><option value="NOT_DETECTED" id="not-detected-option">لم تكشف في العينة</option><option value="INCONCLUSIVE" id="inconclusive-option">غير حاسمة</option></select></label>
+      </div>
+      <p class="muted" id="fixture-label">المادة: MAT-1 · دفعة المادة: LOT-1 · الفحص: DEMO-TEST</p>
+      <div class="entry-actions"><button id="save" type="submit">حفظ وتحليل</button><span role="status" aria-live="polite" id="save-status"></span></div>
+    </form>
+  </section>
+  <div id="results"></div>
+  <noscript>يلزم تشغيل JavaScript. / JavaScript is required.</noscript>
+</main>
+</body></html>

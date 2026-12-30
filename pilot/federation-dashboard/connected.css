@@ -1,0 +1,3 @@
+.connection{display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;border:1px solid var(--border);border-radius:9px;padding:13px 16px;margin-bottom:18px}
+.connection strong{display:block}.connection div div{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.connection button{font-weight:bold;color:white;background:var(--teal);border:1px solid var(--teal);border-radius:7px;padding:8px 14px;cursor:pointer;white-space:nowrap}.connection button:disabled{background:#e5ebe8;border-color:#d7e3dc;color:#61756f;cursor:wait}
+@media(max-width:520px){.connection{align-items:stretch;flex-direction:column}.connection button{align-self:flex-start}}

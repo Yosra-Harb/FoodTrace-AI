@@ -1,0 +1,21 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Generated dependencies and caches"
+paths = [
+    '''(^|[\\/])(node_modules|coverage|\.git|\.cache|\.vite)([\\/]|$)'''
+]
+
+[[allowlists]]
+targetRules = ["generic-api-key"]
+description = "Verified public LocalStorage identifier, not a credential"
+condition = "AND"
+regexTarget = "secret"
+regexes = [
+    '''^foodtrace_ai_db_v1$'''
+]
+paths = [
+    '''(^|[\\/])src[\\/]config[\\/]constants\.ts$''',
+    '''(^|[\\/])dist[\\/]assets[\\/]index-WLwp0GM2\.js$'''
+]
