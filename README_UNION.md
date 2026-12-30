@@ -23,7 +23,7 @@ On Windows, double-click `START_FOODTRACE.cmd`. On first launch it installs the 
 | No detection | What happens without positive evidence? | Insufficient evidence; no ranked candidates |
 | Restricted evidence | Are denied data exposed? | Denied records not returned |
 
-The supplied local FP11D audit on 30 Dec 2026 passed 31/31 checks on the original project. These are scenario checks, not field validation, causal proof, or validated contamination probabilities. The new release candidate needs its own checks prior to sharing.
+The supplied local FP11D audit on 30 Dec 2026 passed 31/31 checks on the original project. These are scenario checks, not field validation, causal proof, or validated contamination probabilities. The independent release candidate also passed the FP11D checks, 31/31 live synthetic scenario checks, frontend and backend typechecks, and the application build on 30 December 2026, as documented in RELEASE_NOTES.md. The launcher repeats the scenario checks at startup.
 
 ## Full application
 
