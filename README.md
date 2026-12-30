@@ -10,7 +10,7 @@
 > 3. انقر مرتين على `START_FOODTRACE.cmd` في Windows؛ تُجرى الفحوص الآلية ثم يُفتح العرض محليًا.
 >
 > دليل التشغيل: [README_UNION.md](README_UNION.md) | سجل التحقق: [RELEASE_NOTES.md](RELEASE_NOTES.md).
-> المستودع يتيح تنزيل الكود، وليس رابطًا لتطبيق مستضاف.
+> المستودع يتيح تنزيل الكود. أُعدّ نشر العرض نفسه على Netlify؛ لا يُعدّ رابط العرض العام متاحًا قبل اكتمال النشر والتحقق منه.
 
 **English summary:** FoodTrace AI is a synthetic-data decision-support prototype for the Palestinian food and agriculture industries. It complements laboratory, quality and traceability systems through collective evidence review, forward/backward tracing and provenance-adjusted candidate-source ranking. The FP11D demonstration contains four repeatable scenarios and is intended for evaluation, not operational food-safety decisions.
 
@@ -82,9 +82,11 @@
 
 ## 5. حالة النشر والوصول (Deployment Status)
 
-- المستودع العام على GitHub يتيح الاطلاع والتنزيل؛ العرض التشغيلي الحالي **محلي** وليس مستضافًا عبر الإنترنت.
-- ملف `netlify.toml` مخصص لبناء واجهة التطبيق الأساسي (`dist`)؛ لا يستضيف بذاته خادم FP11D أو قواعد البيانات.
-- يتطلب أي نشر فعلي تقييمًا أمنيًا وتشغيليًا مستقلًا وموافقة المؤسسة.
+- التشغيل المحلي على Windows متاح عبر `START_FOODTRACE.cmd`.
+- إعدادات `netlify.toml` تجهز **عرض الاتحاد FP11D نفسه** للنشر عبر Netlify: واجهة `pilot/fp11d` ومسار API للسيناريوهات يُشغّل المحركات الأصلية في Netlify Function للقراءة فقط، من دون قاعدة بيانات أو مفاتيح أو قبول سجلات حقيقية.
+- اجتاز محول النشر محليًا 31/31 فحصًا، مع تطابق مخرجات السيناريوهات الأربعة تمامًا مع المحرك الأصلي. لا يزال التحقق من عنوان Netlify العام والبناء الفعلي مطلوبًا.
+- لإتمام النشر: استيراد هذا المستودع في Netlify واختيار الفرع `main`؛ يحدد ملف الإعدادات أمر البناء ومجلد النشر والوظائف تلقائيًا. انظر [دليل العرض](README_UNION.md).
+- لا يمثل هذا النشر تشغيلًا صناعيًا فعليًا. يقتصر على البيانات الاصطناعية.
 
 ## 6. البيانات الاصطناعية ومحتوى العرض (Demonstration Data)
 

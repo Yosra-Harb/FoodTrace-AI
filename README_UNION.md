@@ -14,6 +14,17 @@ node --import ./server/pilot/fp11d/resolve-ts.mjs ./server/pilot/fp11d/demo_serv
 
 On Windows, double-click `START_FOODTRACE.cmd`. On first launch it installs the locked dependencies (Internet required). It checks the four synthetic scenarios, then opens the browser automatically. The first installation may take several minutes. Node.js 24 must already be installed. Keep the server window open. Stop it from its own window. The standalone demonstration uses synthetic data; do not substitute actual laboratory data or publish it before organizational authorization.
 
+## Netlify deployment (synthetic demonstration only)
+
+Import the GitHub repository in Netlify, select the `main` branch, and use the repository's `netlify.toml` configuration:
+
+- Build: `node --import ./server/pilot/fp11d/resolve-ts.mjs scripts/verify_netlify_demo.mjs`
+- Publish directory: `pilot/fp11d`
+- Functions directory: `netlify/functions`
+- Node.js 24; no database connection or API secrets are needed.
+
+The hosted page calls a read-only scenario function that executes the existing FP11D engines on fixed synthetic fixtures. It accepts only the four scenario names, not submitted factory records. The local adapter verification passed 31/31 checks and all four responses exactly matched direct engine outputs. A successful Netlify deployment and live endpoint verification are separate requirements. Do not use the public demo with real data.
+
 ## Four demonstration scenarios
 
 | Scenario | Question | Expected behavior |
